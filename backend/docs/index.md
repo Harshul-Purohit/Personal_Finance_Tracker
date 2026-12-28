@@ -9,3 +9,5 @@ This directory documents the incremental architecture, implementation details, t
 | Phase 0 | Planning and Project Setup | [Phase-00-Project-Setup.pdf](phase-reports/Phase-00-Project-Setup.pdf) | Completed & Verified |
 | Phase 1 | Spring Boot Backend Foundation | [Phase-01-Backend-Foundation.pdf](phase-reports/Phase-01-Backend-Foundation.pdf) | Completed (Live DB Ping Blocked Without MongoDB Instance) |
 | Phase 2 | Backend Authentication and JWT | [Phase-02-JWT-Authentication.pdf](phase-reports/Phase-02-JWT-Authentication.pdf) | Completed & Unit/Security Verified (Live MongoDB Persistence Blocked Without DB Instance) |
+| Phase 3 | Frontend Setup and Authentication | *Pending PDF* | Partial (Commit 1 completed; PDF not yet generated) |
+| Phase 4 | Transaction CRUD Backend | [Phase-04-Transaction-CRUD-Backend.pdf](phase-reports/Phase-04-Transaction-CRUD-Backend.pdf) | Completed & Unit/Ownership Verified (Live MongoDB Persistence Blocked Without DB Instance) |

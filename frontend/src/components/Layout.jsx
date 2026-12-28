@@ -1,15 +1,24 @@
 import { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, PieChart, Menu, X } from 'lucide-react';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, ArrowLeftRight, PieChart, LogOut, Menu, X } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
 
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
   { to: '/budgets', label: 'Budgets', icon: PieChart },
 ];
 
 export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    setMobileMenuOpen(false);
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
@@ -24,7 +33,6 @@ export default function Layout() {
                 <NavLink
                   key={to}
                   to={to}
-                  end={to === '/'}
                   className={({ isActive }) =>
                     `inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                       isActive
@@ -41,9 +49,19 @@ export default function Layout() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-block text-xs font-medium text-slate-500 border border-slate-200 rounded px-2 py-0.5 bg-slate-50">
-              Phase 0 Wireframe
-            </span>
+            {user && (
+              <span className="hidden sm:inline-block text-sm text-slate-600">
+                {user.name || user.email}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="hidden md:inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Log out
+            </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -61,7 +79,6 @@ export default function Layout() {
               <NavLink
                 key={to}
                 to={to}
-                end={to === '/'}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium ${
@@ -75,6 +92,19 @@ export default function Layout() {
                 {label}
               </NavLink>
             ))}
+            <div className="pt-2 mt-2 border-t border-slate-200 flex items-center justify-between px-3 py-1.5">
+              <span className="text-xs text-slate-600 truncate">
+                {user?.name || user?.email}
+              </span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-slate-900 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Log out
+              </button>
+            </div>
           </nav>
         )}
       </header>
