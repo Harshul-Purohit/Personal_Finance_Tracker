@@ -57,3 +57,26 @@ export function formatDate(dateString, locale = 'en-IN') {
     year: 'numeric',
   }).format(localDate);
 }
+
+/**
+ * Formats an ISO yyyy-MM month string (e.g. "2026-01") into "Jan 2026" without UTC drift.
+ */
+export function formatYearMonth(yearMonth, locale = 'en-IN') {
+  if (!yearMonth || typeof yearMonth !== 'string') {
+    return '—';
+  }
+
+  const match = /^(\d{4})-(\d{2})$/.exec(yearMonth.trim());
+  if (!match) {
+    return yearMonth;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const localDate = new Date(year, month, 1);
+
+  return new Intl.DateTimeFormat(locale, {
+    month: 'short',
+    year: 'numeric',
+  }).format(localDate);
+}
