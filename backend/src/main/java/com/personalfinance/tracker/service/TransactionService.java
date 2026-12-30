@@ -10,6 +10,7 @@ import com.personalfinance.tracker.model.TransactionType;
 import com.personalfinance.tracker.repository.TransactionRepository;
 import com.personalfinance.tracker.security.AuthenticatedUser;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -40,7 +41,7 @@ public class TransactionService {
         Transaction transaction = new Transaction(
                 userId,
                 request.type(),
-                request.amount(),
+                normalizeMoney(request.amount()),
                 request.category(),
                 request.note(),
                 request.date(),
@@ -105,7 +106,7 @@ public class TransactionService {
                 .orElseThrow(() -> new TransactionNotFoundException("Transaction not found"));
 
         existing.setType(request.type());
-        existing.setAmount(request.amount());
+        existing.setAmount(normalizeMoney(request.amount()));
         existing.setCategory(request.category());
         existing.setNote(request.note());
         existing.setDate(request.date());
@@ -143,6 +144,10 @@ public class TransactionService {
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidTransactionException("Amount must be greater than zero");
         }
+    }
+
+    private BigDecimal normalizeMoney(BigDecimal amount) {
+        return amount.setScale(2, RoundingMode.HALF_UP);
     }
 
     private Sort buildValidatedSort(String sortBy, String sortDir) {

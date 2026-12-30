@@ -65,8 +65,10 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-1.5 rounded-md text-slate-600 hover:bg-slate-100"
+              className="md:hidden p-1.5 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -74,7 +76,11 @@ export default function Layout() {
         </div>
 
         {mobileMenuOpen && (
-          <nav className="md:hidden border-t border-slate-200 bg-white px-4 py-2 space-y-1">
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="md:hidden border-t border-slate-200 bg-white px-4 py-2 space-y-1"
+          >
             {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}

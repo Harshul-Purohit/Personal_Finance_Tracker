@@ -9,6 +9,10 @@ export default function FormField({
   autoComplete,
   error,
   disabled = false,
+  min,
+  max,
+  step,
+  maxLength,
 }) {
   const errorId = `${id}-error`;
 
@@ -26,6 +30,10 @@ export default function FormField({
         placeholder={placeholder}
         autoComplete={autoComplete}
         disabled={disabled}
+        min={min}
+        max={max}
+        step={step}
+        maxLength={maxLength}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         className={`w-full rounded-md border px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 disabled:bg-slate-100 disabled:text-slate-500 ${

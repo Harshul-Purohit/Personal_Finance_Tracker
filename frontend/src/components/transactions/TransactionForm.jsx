@@ -114,13 +114,14 @@ export default function TransactionForm({ initialData = null, onSubmit, onCancel
             onChange={handleChange}
             disabled={isSubmitting}
             aria-invalid={Boolean(fieldErrors.type)}
+            aria-describedby={fieldErrors.type ? 'tx-type-error' : undefined}
             className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 disabled:bg-slate-100"
           >
             <option value="EXPENSE">Expense</option>
             <option value="INCOME">Income</option>
           </select>
           {fieldErrors.type && (
-            <p className="mt-1 text-xs text-red-600">{fieldErrors.type}</p>
+            <p id="tx-type-error" className="mt-1 text-xs text-red-600">{fieldErrors.type}</p>
           )}
         </div>
 
@@ -130,6 +131,8 @@ export default function TransactionForm({ initialData = null, onSubmit, onCancel
           type="number"
           label="Amount (INR)"
           placeholder="0.00"
+          min="0.01"
+          step="0.01"
           value={formData.amount}
           onChange={handleChange}
           error={fieldErrors.amount}

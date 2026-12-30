@@ -71,6 +71,12 @@ describe('Dashboard Page Analytics Flows', () => {
     expect(screen.getByText('Food')).toBeInTheDocument();
     expect(screen.getByText('60.0% · 15 tx')).toBeInTheDocument();
     expect(screen.getByText('₹12,000.00')).toBeInTheDocument();
+
+    const menuToggle = screen.getByRole('button', { name: 'Toggle navigation menu' });
+    expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(menuToggle);
+    expect(menuToggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeInTheDocument();
   });
 
   it('switches between Expense and Income category breakdown without re-fetching summary', async () => {

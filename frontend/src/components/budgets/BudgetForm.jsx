@@ -158,6 +158,8 @@ export default function BudgetForm({
         type="number"
         label="Monthly Limit (INR)"
         placeholder="0.00"
+        min="0.01"
+        step="0.01"
         value={formData.monthlyLimit}
         onChange={handleChange}
         error={fieldErrors.monthlyLimit}
@@ -179,6 +181,7 @@ export default function BudgetForm({
             onChange={handleChange}
             disabled={isSubmitting}
             aria-invalid={Boolean(fieldErrors.month)}
+            aria-describedby={fieldErrors.month ? 'budget-month-error' : undefined}
             className={`w-full rounded-md border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 disabled:bg-slate-100 ${
               fieldErrors.month
                 ? 'border-red-400 focus:border-red-500'
@@ -192,7 +195,7 @@ export default function BudgetForm({
             ))}
           </select>
           {fieldErrors.month && (
-            <p className="mt-1 text-xs text-red-600">{fieldErrors.month}</p>
+            <p id="budget-month-error" className="mt-1 text-xs text-red-600">{fieldErrors.month}</p>
           )}
         </div>
 
@@ -202,6 +205,8 @@ export default function BudgetForm({
           type="number"
           label="Year"
           placeholder="2027"
+          min={1900}
+          max={9999}
           value={formData.year}
           onChange={handleChange}
           error={fieldErrors.year}

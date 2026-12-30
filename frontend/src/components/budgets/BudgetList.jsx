@@ -11,7 +11,12 @@ export default function BudgetList({
 }) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div
+        role="status"
+        aria-label="Loading budgets"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+      >
+        <span className="sr-only">Loading budgets...</span>
         {[1, 2, 3].map((item) => (
           <div
             key={item}

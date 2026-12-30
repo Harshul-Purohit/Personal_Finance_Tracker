@@ -44,6 +44,8 @@ cp frontend/.env.example frontend/.env
 Key environment variables:
 - `MONGODB_URI` — MongoDB connection string (`mongodb+srv://<username>:<password>@<cluster-host>/<db>`)
 - `MONGODB_DATABASE` — Database name
+- `JWT_SECRET` — HMAC-SHA256 signing secret (minimum 32 characters; required for backend startup)
+- `JWT_EXPIRATION_MS` — JWT expiration duration in milliseconds (default: `86400000`)
 - `SERVER_PORT` — Backend port (default: `8080`)
 - `CORS_ALLOWED_ORIGINS` — Allowed frontend origin (default: `http://localhost:5173`)
 - `VITE_API_BASE_URL` — Backend API URL for the frontend (default: `http://localhost:8080/api`)
@@ -65,10 +67,16 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-Run backend tests:
+Run tests:
 ```powershell
+# Backend tests
 cd backend
 .\mvnw.cmd test
+
+# Frontend tests and production build
+cd frontend
+npm test
+npm run build
 ```
 
 ---
