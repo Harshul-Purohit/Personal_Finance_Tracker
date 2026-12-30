@@ -11,3 +11,4 @@ This directory documents the incremental architecture, implementation details, t
 | Phase 2 | Backend Authentication and JWT | [Phase-02-JWT-Authentication.pdf](phase-reports/Phase-02-JWT-Authentication.pdf) | Completed & Unit/Security Verified (Live MongoDB Persistence Blocked Without DB Instance) |
 | Phase 3 | Frontend Setup and Authentication | [Phase-03-Frontend-Authentication.pdf](phase-reports/Phase-03-Frontend-Authentication.pdf) | Completed & Vitest/Build Verified (Live MongoDB E2E Blocked Without DB Instance) |
 | Phase 4 | Transaction CRUD Backend | [Phase-04-Transaction-CRUD-Backend.pdf](phase-reports/Phase-04-Transaction-CRUD-Backend.pdf) | Completed & Unit/Ownership Verified (Live MongoDB Persistence Blocked Without DB Instance) |
+| Phase 5 | Transaction Management Frontend | [Phase-05-Transaction-Frontend.pdf](phase-reports/Phase-05-Transaction-Frontend.pdf) | Completed & Vitest/Build Verified (Live MongoDB E2E Blocked Without DB Instance) |
