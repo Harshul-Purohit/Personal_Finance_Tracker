@@ -100,3 +100,40 @@ export function validateFilterDates({ startDate, endDate }) {
   }
   return '';
 }
+
+export function validateBudgetForm({ category, monthlyLimit, month, year }) {
+  const errors = {};
+
+  const trimmedCategory = typeof category === 'string' ? category.trim() : '';
+  if (!trimmedCategory) {
+    errors.category = 'Category is required';
+  } else if (trimmedCategory.length > 50) {
+    errors.category = 'Category must not exceed 50 characters';
+  }
+
+  const rawLimit =
+    monthlyLimit === null || monthlyLimit === undefined ? '' : String(monthlyLimit).trim();
+  const numericLimit = Number(rawLimit);
+  if (!rawLimit) {
+    errors.monthlyLimit = 'Monthly limit is required';
+  } else if (Number.isNaN(numericLimit) || numericLimit <= 0) {
+    errors.monthlyLimit = 'Monthly limit must be greater than zero';
+  } else if (!AMOUNT_REGEX.test(rawLimit)) {
+    errors.monthlyLimit = 'Monthly limit must have at most 12 integer digits and 2 decimal places';
+  }
+
+  const numericMonth = Number(month);
+  if (!Number.isInteger(numericMonth) || numericMonth < 1 || numericMonth > 12) {
+    errors.month = 'Month must be between 1 and 12';
+  }
+
+  const numericYear = Number(year);
+  if (!Number.isInteger(numericYear) || numericYear < 1900 || numericYear > 9999) {
+    errors.year = 'Year must be between 1900 and 9999';
+  }
+
+  return {
+    isValid: Object.keys(errors).length === 0,
+    errors,
+  };
+}

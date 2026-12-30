@@ -1,9 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { AuthProvider } from './context/AuthContext';
+import Budgets from './pages/Budgets';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
-import PlaceholderPage from './pages/PlaceholderPage';
 import Register from './pages/Register';
 import Transactions from './pages/Transactions';
 import ProtectedRoute from './routes/ProtectedRoute';
@@ -21,15 +21,7 @@ export function AppRoutes() {
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/transactions" element={<Transactions />} />
-          <Route
-            path="/budgets"
-            element={
-              <PlaceholderPage
-                title="Budgets"
-                description="Monthly category budget tracking will be implemented in a later phase."
-              />
-            }
-          />
+          <Route path="/budgets" element={<Budgets />} />
         </Route>
       </Route>
 

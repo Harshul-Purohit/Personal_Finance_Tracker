@@ -80,3 +80,20 @@ export function formatYearMonth(yearMonth, locale = 'en-IN') {
     year: 'numeric',
   }).format(localDate);
 }
+
+/**
+ * Formats integer month (1-12) and year into "January 2027".
+ */
+export function formatMonthYearLabel(month, year, locale = 'en-IN') {
+  const m = Number(month);
+  const y = Number(year);
+  if (!Number.isInteger(m) || !Number.isInteger(y) || m < 1 || m > 12) {
+    return '—';
+  }
+
+  const localDate = new Date(y, m - 1, 1);
+  return new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    year: 'numeric',
+  }).format(localDate);
+}
