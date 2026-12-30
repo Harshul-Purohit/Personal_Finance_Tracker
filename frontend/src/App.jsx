@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import PlaceholderPage from './pages/PlaceholderPage';
 import Register from './pages/Register';
+import Transactions from './pages/Transactions';
 import ProtectedRoute from './routes/ProtectedRoute';
 import PublicOnlyRoute from './routes/PublicOnlyRoute';
 
@@ -19,15 +20,7 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route
-            path="/transactions"
-            element={
-              <PlaceholderPage
-                title="Transactions"
-                description="Transaction management UI will be implemented in the next frontend phase."
-              />
-            }
-          />
+          <Route path="/transactions" element={<Transactions />} />
           <Route
             path="/budgets"
             element={
