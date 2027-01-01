@@ -4,6 +4,31 @@ A full-stack personal finance management application built with **React**, **Jav
 
 ---
 
+## Live Demo
+
+- **Frontend (Vercel):** https://personal-finance-tracker-swart-one.vercel.app
+- **Backend Health (Render):** https://personal-finance-tracker-o185.onrender.com/api/health
+
+*(Note: The Render free instance sleeps after inactivity; the initial request may take ~30–50 seconds to wake up.)*
+
+---
+
+## Screenshots
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Transactions
+![Transactions](docs/screenshots/transactions.png)
+
+### Budgets
+![Budgets](docs/screenshots/budgets.png)
+
+### Sign In
+![Login Page](docs/screenshots/login.png)
+
+---
+
 ## Tech Stack
 
 - **Frontend**: React, Vite, JavaScript, Tailwind CSS, React Router, Axios, Recharts
@@ -78,6 +103,21 @@ cd frontend
 npm test
 npm run build
 ```
+
+---
+
+## Deployment
+
+### Backend (Render — Docker)
+- **Root Directory:** `backend`
+- **Language / Runtime:** `Docker` (uses [backend/Dockerfile](backend/Dockerfile))
+- **Health Check Path:** `/api/health`
+- **Environment Variables:** `MONGODB_URI`, `MONGODB_DATABASE`, `JWT_SECRET`, `JWT_EXPIRATION_MS`, `CORS_ALLOWED_ORIGINS`, `SPRING_PROFILES_ACTIVE=prod`
+
+### Frontend (Vercel)
+- **Root Directory:** `frontend` (includes [frontend/vercel.json](frontend/vercel.json) for SPA client-side routing)
+- **Build Command:** `npm run build` (`Output Directory`: `dist`)
+- **Environment Variables:** `VITE_API_BASE_URL` pointing to your Render backend `/api` URL
 
 ---
 
