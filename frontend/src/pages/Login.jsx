@@ -83,7 +83,7 @@ export default function Login() {
           name="email"
           type="email"
           label="Email address"
-          placeholder="you@example.com"
+          placeholder="Enter your email"
           autoComplete="email"
           value={formData.email}
           onChange={handleChange}

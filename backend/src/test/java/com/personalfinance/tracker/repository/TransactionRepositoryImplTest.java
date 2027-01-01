@@ -25,6 +25,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
+import org.springframework.data.mongodb.core.aggregation.TypeBasedAggregationOperationContext;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.convert.NoOpDbRefResolver;
+import org.springframework.data.mongodb.core.convert.QueryMapper;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.mongodb.core.query.Query;
 
 @ExtendWith(MockitoExtension.class)
@@ -146,5 +151,33 @@ class TransactionRepositoryImplTest {
         assertThat(monthly.get(0).totalIncome()).isEqualByComparingTo("10000.00");
         assertThat(monthly.get(1).month()).isEqualTo("2026-01");
         assertThat(monthly.get(1).totalIncome()).isEqualByComparingTo("25000.00");
+    }
+
+    @Test
+    void aggregationsSerializeToValidMongoPipelines() {
+        when(mongoTemplate.aggregate(any(Aggregation.class), eq(Transaction.class), eq(Document.class)))
+                .thenReturn(new AggregationResults<>(List.of(), new Document()));
+
+        repository.aggregateDashboardSummary("user-1", null, null);
+        repository.aggregateCategorySummary("user-1", TransactionType.EXPENSE, null, null);
+        repository.aggregateMonthlySummary("user-1", null, null);
+
+        ArgumentCaptor<Aggregation> captor = ArgumentCaptor.forClass(Aggregation.class);
+        verify(mongoTemplate, org.mockito.Mockito.times(3))
+                .aggregate(captor.capture(), eq(Transaction.class), eq(Document.class));
+
+        MongoMappingContext mappingContext = new MongoMappingContext();
+        MappingMongoConverter converter = new MappingMongoConverter(NoOpDbRefResolver.INSTANCE, mappingContext);
+        converter.afterPropertiesSet();
+        mappingContext.setSimpleTypeHolder(converter.getCustomConversions().getSimpleTypeHolder());
+        TypeBasedAggregationOperationContext aggContext = new TypeBasedAggregationOperationContext(
+                Transaction.class, mappingContext, new QueryMapper(converter));
+
+        for (Aggregation aggregation : captor.getAllValues()) {
+            List<Document> stages = aggregation.toPipeline(aggContext);
+            assertThat(stages).isNotEmpty();
+            String json = stages.stream().map(Document::toJson).toList().toString();
+            assertThat(json).contains("\"$toDecimal\": \"$amount\"");
+        }
     }
 }

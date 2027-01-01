@@ -194,7 +194,12 @@ public class GlobalExceptionHandler {
             DataAccessException ex,
             HttpServletRequest request
     ) {
-        log.error("Database access failure on path {}: {}", request.getRequestURI(), ex.getClass().getSimpleName());
+        log.error(
+                "Database access failure on path {}: {} - {}",
+                request.getRequestURI(),
+                ex.getClass().getSimpleName(),
+                ex.getMostSpecificCause().getMessage()
+        );
         return buildResponse(
                 HttpStatus.SERVICE_UNAVAILABLE,
                 "Database service is temporarily unavailable",

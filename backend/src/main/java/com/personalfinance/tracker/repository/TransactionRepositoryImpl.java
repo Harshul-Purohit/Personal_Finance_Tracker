@@ -78,7 +78,7 @@ public class TransactionRepositoryImpl implements TransactionRepositoryCustom {
         Aggregation aggregation = newAggregation(
                 match(matchCriteria),
                 project("type")
-                        .and(ConvertOperators.ToDecimal.toDecimal("amount")).as("decimalAmount"),
+                        .and(ConvertOperators.valueOf("amount").convertToDecimal()).as("decimalAmount"),
                 group()
                         .sum(ConditionalOperators.when(Criteria.where("type").is(TransactionType.INCOME.name()))
                                 .thenValueOf("decimalAmount")
@@ -123,7 +123,7 @@ public class TransactionRepositoryImpl implements TransactionRepositoryCustom {
         Aggregation aggregation = newAggregation(
                 match(matchCriteria),
                 project("category")
-                        .and(ConvertOperators.ToDecimal.toDecimal("amount")).as("decimalAmount"),
+                        .and(ConvertOperators.valueOf("amount").convertToDecimal()).as("decimalAmount"),
                 group("category")
                         .sum("decimalAmount").as("totalAmount")
                         .count().as("transactionCount"),
@@ -156,7 +156,7 @@ public class TransactionRepositoryImpl implements TransactionRepositoryCustom {
                 project("type")
                         .and(DateOperators.Year.yearOf("date")).as("year")
                         .and(DateOperators.Month.monthOf("date")).as("month")
-                        .and(ConvertOperators.ToDecimal.toDecimal("amount")).as("decimalAmount"),
+                        .and(ConvertOperators.valueOf("amount").convertToDecimal()).as("decimalAmount"),
                 group(Fields.fields("year", "month"))
                         .sum(ConditionalOperators.when(Criteria.where("type").is(TransactionType.INCOME.name()))
                                 .thenValueOf("decimalAmount")

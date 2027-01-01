@@ -85,7 +85,7 @@ export default function Register() {
           name="name"
           type="text"
           label="Full name"
-          placeholder="Alex Rivera"
+          placeholder="Enter your full name"
           autoComplete="name"
           value={formData.name}
           onChange={handleChange}
@@ -98,7 +98,7 @@ export default function Register() {
           name="email"
           type="email"
           label="Email address"
-          placeholder="you@example.com"
+          placeholder="Enter your email"
           autoComplete="email"
           value={formData.email}
           onChange={handleChange}
