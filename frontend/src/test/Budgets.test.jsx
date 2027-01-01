@@ -6,6 +6,7 @@ import { AuthProvider } from '../context/AuthContext';
 import * as authService from '../services/authService';
 import * as budgetService from '../services/budgetService';
 import { setStoredToken } from '../utils/authStorage';
+import { formatMonthYearLabel } from '../utils/formatters';
 
 vi.mock('../services/authService', () => ({
   registerUser: vi.fn(),
@@ -245,22 +246,29 @@ describe('Budgets Page Integration Flows', () => {
       expect(screen.getByText('Food')).toBeInTheDocument();
     });
 
-    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2027' } });
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear();
+    const nextMonth = currentMonth === 12 ? 1 : currentMonth + 1;
+    const nextYear = currentYear + 1;
+
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: String(nextYear) } });
     await waitFor(() => {
       expect(budgetService.getBudgetStatus).toHaveBeenLastCalledWith({
-        month: 12,
-        year: 2027,
+        month: currentMonth,
+        year: nextYear,
       });
     });
 
-    fireEvent.change(screen.getByLabelText('Month'), { target: { value: '1' } });
+    fireEvent.change(screen.getByLabelText('Month'), { target: { value: String(nextMonth) } });
 
     await waitFor(() => {
       expect(budgetService.getBudgetStatus).toHaveBeenLastCalledWith({
-        month: 1,
-        year: 2027,
+        month: nextMonth,
+        year: nextYear,
       });
     });
-    expect(await screen.findByText(/No budgets set for January 2027/i)).toBeInTheDocument();
+    const expectedLabel = formatMonthYearLabel(nextMonth, nextYear);
+    expect(await screen.findByText(`No budgets set for ${expectedLabel}.`)).toBeInTheDocument();
   });
 });
